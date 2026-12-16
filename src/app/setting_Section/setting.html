@@ -1,0 +1,274 @@
+
+<div class="settings-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Settings</h1>
+      <p>Manage your account and application preferences.</p>
+    </div>
+  </div>
+
+  <!-- Settings Layout -->
+  <div class="settings-container">
+
+    <!-- Settings Sidebar -->
+    <div class="settings-menu">
+
+      <button
+        [class.active]="activeSection === 'profile'"
+        (click)="activeSection = 'profile'">
+        <i class="fa-solid fa-user"></i>
+        <span>Admin Profile</span>
+      </button>
+
+      <button
+        [class.active]="activeSection === 'academic'"
+        (click)="activeSection = 'academic'">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Academic Settings</span>
+      </button>
+
+      <button
+        [class.active]="activeSection === 'notifications'"
+        (click)="activeSection = 'notifications'">
+        <i class="fa-solid fa-bell"></i>
+        <span>Notifications</span>
+      </button>
+
+      <button
+        [class.active]="activeSection === 'about'"
+        (click)="activeSection = 'about'">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>About System</span>
+      </button>
+
+    </div>
+
+    <!-- Settings Content -->
+    <div class="settings-content">
+
+      <!-- PROFILE SECTION -->
+      @if (activeSection === 'profile') {
+        <div class="section-heading">
+          <h2>Admin Profile</h2>
+          <p>Manage your administrator information.</p>
+        </div>
+
+        <div class="settings-card">
+
+          <div class="profile-header">
+            <div class="profile-avatar">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <div>
+              <h3>Administrator</h3>
+              <p>System Administrator</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Admin Name</label>
+            <input type="text" [(ngModel)]="adminName">
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" [(ngModel)]="adminEmail">
+          </div>
+
+          <button class="primary-btn" (click)="saveProfile()">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Save Changes
+          </button>
+
+        </div>
+      }
+
+      <!-- ACADEMIC SETTINGS -->
+      @if (activeSection === 'academic') {
+        <div class="section-heading">
+          <h2>Academic Settings</h2>
+          <p>Manage courses and academic years.</p>
+        </div>
+
+        <div class="settings-card">
+
+          <h3>Manage Courses</h3>
+          <p class="card-description">
+            Add or remove courses available in your system.
+          </p>
+
+          <div class="add-item">
+            <input
+              #courseInput
+              type="text"
+              placeholder="Enter course name">
+
+            <button class="primary-btn"
+              (click)="addCourse(courseInput.value); courseInput.value = ''">
+              <i class="fa-solid fa-plus"></i>
+              Add Course
+            </button>
+          </div>
+
+          <div class="item-list">
+            @for (course of courses; track course) {
+              <div class="list-item">
+                <span>{{ course }}</span>
+                <button class="remove-btn"
+                  title="Remove course"
+                  (click)="removeCourse(course)">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            } @empty {
+              <p class="empty-message">No courses added.</p>
+            }
+          </div>
+
+        </div>
+
+        <div class="settings-card">
+
+          <h3>Academic Years</h3>
+          <p class="card-description">
+            Manage the available student academic years.
+          </p>
+
+          <div class="add-item">
+            <input
+              #yearInput
+              type="text"
+              placeholder="Enter academic year">
+
+            <button class="primary-btn"
+              (click)="addYear(yearInput.value); yearInput.value = ''">
+              <i class="fa-solid fa-plus"></i>
+              Add Year
+            </button>
+          </div>
+
+          <div class="item-list">
+            @for (year of academicYears; track year) {
+              <div class="list-item">
+                <span>{{ year }}</span>
+                <button class="remove-btn"
+                  title="Remove academic year"
+                  (click)="removeYear(year)">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            } @empty {
+              <p class="empty-message">No academic years added.</p>
+            }
+          </div>
+
+        </div>
+      }
+
+      <!-- NOTIFICATIONS -->
+      @if (activeSection === 'notifications') {
+        <div class="section-heading">
+          <h2>Notifications</h2>
+          <p>Manage your system notification preferences.</p>
+        </div>
+
+        <div class="settings-card">
+
+          <div class="notification-item">
+            <div>
+              <h3>Student Registration</h3>
+              <p>Receive notifications when a new student is added.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" [(ngModel)]="notifications.registration">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="notification-item">
+            <div>
+              <h3>Student Updates</h3>
+              <p>Receive notifications when student details are updated.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" [(ngModel)]="notifications.updates">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="notification-item">
+            <div>
+              <h3>Student Deletion</h3>
+              <p>Receive notifications when a student record is deleted.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" [(ngModel)]="notifications.deletion">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+        </div>
+      }
+
+      <!-- ABOUT SYSTEM -->
+      @if (activeSection === 'about') {
+        <div class="section-heading">
+          <h2>About System</h2>
+          <p>Application information and details.</p>
+        </div>
+
+        <div class="settings-card about-card">
+
+          <div class="about-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+
+          <h2>Student Management System</h2>
+          <p class="about-description">
+            A simple and efficient platform to manage student records,
+            academic information and student activities.
+          </p>
+
+          <div class="about-details">
+            <div>
+              <span>Application Name</span>
+              <strong>Student Management</strong>
+            </div>
+
+            <div>
+              <span>Version</span>
+              <strong>1.0.0</strong>
+            </div>
+
+            <div>
+              <span>Application Type</span>
+              <strong>Web Application</strong>
+            </div>
+
+            <div>
+              <span>Technology</span>
+              <strong>Angular, Node.js, MySQL</strong>
+            </div>
+          </div>
+
+          <p class="copyright">
+            © 2026 Student Management System
+          </p>
+
+        </div>
+      }
+
+    </div>
+  </div>
+
+  <!-- Success Message -->
+  @if (successMessage) {
+    <div class="success-message">
+      <i class="fa-solid fa-circle-check"></i>
+      {{ successMessage }}
+    </div>
+  }
+
+</div>

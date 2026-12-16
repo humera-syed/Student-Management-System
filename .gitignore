@@ -1,17 +1,38 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files
+
+# ==============================
 # Compiled output
+# ==============================
 /dist
 /tmp
 /out-tsc
 /bazel-out
+/build
 
-# Node
+# ==============================
+# Node dependencies
+# ==============================
 /node_modules
+**/node_modules/
+
+# ==============================
+# Environment variables and secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Node logs
+# ==============================
 npm-debug.log
 yarn-error.log
+*.log
 
+# ==============================
 # IDEs and editors
+# ==============================
 .idea/
 .project
 .classpath
@@ -20,7 +41,9 @@ yarn-error.log
 .settings/
 *.sublime-workspace
 
+# ==============================
 # Visual Studio Code
+# ==============================
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
@@ -29,16 +52,41 @@ yarn-error.log
 !.vscode/mcp.json
 .history/*
 
-# Miscellaneous
+# ==============================
+# Angular
+# ==============================
 /.angular/cache
 .sass-cache/
-/connect.lock
 /coverage
-/libpeerconnection.log
-testem.log
 /typings
 __screenshots__/
 
+# ==============================
+# BACKEND - Node.js / Express
+# ==============================
+
+# Backend dependencies
+/backend/node_modules/
+
+# Backend environment variables
+/backend/.env
+/backend/.env.*
+!/backend/.env.example
+
+# Backend logs
+/backend/*.log
+
+# Backend build output
+/backend/dist/
+# ==============================
+# Miscellaneous
+# ==============================
+/connect.lock
+/libpeerconnection.log
+testem.log
+
+# ==============================
 # System files
+# ==============================
 .DS_Store
 Thumbs.db

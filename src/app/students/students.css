@@ -1,0 +1,941 @@
+
+/* =================================
+   GENERAL
+================================= */
+
+.students-page {
+  width: 100%;
+  min-width: 0;
+}
+
+/* =================================
+   PAGE HEADER
+================================= */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+.page-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.page-header h1 {
+  color: #172554;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #64748b;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* =================================
+   STUDENT TOOLBAR
+================================= */
+
+.student-toolbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 2fr) auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 25px 0 30px;
+
+   
+}
+
+/* Total Students */
+
+.student-count {
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 10px 16px;
+  
+  
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Search Bar */
+
+.search-box {
+  display: flex;
+  align-items: center;  
+  gap: 10px;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 15px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+
+
+ 
+}
+
+.search-box i {
+  color: #777;
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+}
+
+/* Add Student Button */
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+ 
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.3s ease;
+}
+
+.add-btn span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.add-btn:hover {
+  background: #1d4ed8;
+}
+
+/* =================================
+   STUDENT CARD
+================================= */
+
+.student-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px #00000008;
+  width: 100%;
+}
+
+/* =================================
+   TABLE HEADER
+================================= */
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.table-header h2 {
+  color: #172554;
+  font-size: 20px;
+}
+
+/* Existing Table Search Input */
+
+.search-input {
+  width: 300px;
+  max-width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.search-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px #2563eb18;
+}
+
+/* =================================
+   STUDENT TABLE
+================================= */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+th {
+  color: #64748b;
+  font-size: 13px;
+  background: #f8fafc;
+}
+
+td {
+  color: #475569;
+  font-size: 14px;
+}
+
+.student-name {
+  color: #172554;
+  font-weight: 600;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* update and delete button */
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.action-buttons button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 6px;
+  transition: 0.2s ease;
+}
+
+.edit-btn {
+  color: #2563eb;
+}
+
+.edit-btn:hover {
+  color: #1d4ed8;
+}
+
+.delete-btn {
+  color: gray;
+}
+
+.delete-btn:hover {
+  color: gray;
+}
+
+/* Delete POP UP  */
+
+/* Delete Confirmation Modal */
+.delete-modal {
+  background: #ffffff;
+  width: 400px;
+  max-width: 90%;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.delete-icon {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #dc2626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+}
+
+.delete-modal h2 {
+  color: #172554;
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.delete-modal p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.delete-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.confirm-delete-btn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.confirm-delete-btn:hover {
+  background: #b91c1c;
+}
+
+
+/* ==============================
+   VIEW STUDENT BUTTON
+============================== */
+
+.view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.view-btn:hover {
+  background: #dbeafe;
+  border-color: #2563eb;
+}
+
+
+/* ==============================
+   VIEW STUDENT MODAL
+============================== */
+
+.view-modal {
+  width: 650px;
+  max-width: 95%;
+  max-height: 90vh;
+  background: #ffffff;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  animation: viewModalOpen 0.25s ease;
+}
+
+@keyframes viewModalOpen {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* Modal Header */
+
+.view-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 25px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.view-modal-header h2 {
+  margin: 0;
+  color: #172554;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.view-modal-header p {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.view-close-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 23px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.view-close-btn:hover {
+  background: #e2e8f0;
+}
+
+
+/* Modal Body */
+
+.view-modal-body {
+  padding: 22px 25px;
+  overflow-y: auto;
+}
+
+
+/* Student Profile */
+
+.student-profile {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  margin-bottom: 22px;
+  background: #eff6ff;
+  border-radius: 9px;
+}
+
+.student-avatar {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #2563eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 23px;
+}
+
+.student-profile h3 {
+  margin: 0;
+  color: #172554;
+  font-size: 17px;
+}
+
+.student-profile p {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+
+/* Details Sections */
+
+.details-section {
+  margin-bottom: 22px;
+}
+
+.details-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 12px;
+  margin: 0 0 15px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #1e3a8a;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.details-section h3 i {
+  color: #2563eb;
+}
+
+
+/* Details Grid */
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+
+.detail-item {
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 7px;
+  border: 1px solid #e2e8f0;
+  min-width: 0;
+}
+
+.detail-item label {
+  display: block;
+  margin-bottom: 6px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.detail-item p {
+  margin: 0;
+  color: #172554;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+
+/* Loading */
+
+.view-loading {
+  text-align: center;
+  padding: 35px;
+  color: #2563eb;
+}
+
+.view-loading i {
+  font-size: 25px;
+}
+
+.view-loading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+
+/* Error */
+
+.view-error {
+  padding: 15px;
+  background: #fef2f2;
+  color: #dc2626;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+
+/* Modal Footer */
+
+.view-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 25px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.view-done-btn {
+  padding: 9px 22px;
+  background: #1e3a8a;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.view-done-btn:hover {
+  background: #172554;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 600px) {
+
+  .view-modal {
+    max-width: 95%;
+    max-height: 92vh;
+  }
+
+  .view-modal-header,
+  .view-modal-body {
+    padding: 16px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .view-modal-footer {
+    padding: 14px 16px;
+  }
+
+}
+
+
+
+/* =================================
+   STATUS
+================================= */
+
+.status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.active-status {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.inactive-status {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.no-data {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+}
+
+/* =================================
+   ADD STUDENT MODAL
+================================= */
+
+/* Background Overlay */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 2000;
+}
+
+/* Modal Box */
+
+.modal-container {
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+/* Modal Header */
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.modal-header h2 {
+  color: #172554;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.modal-header p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* Close Button */
+
+.close-btn {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  color: #64748b;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 4px;
+}
+
+.close-btn:hover {
+  color: #dc2626;
+}
+
+/* Form Groups */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 17px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 7px;
+}
+
+/* Input and Select */
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+  color: #334155;
+  background: #ffffff;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px #2563eb18;
+}
+
+/* Validation Message */
+
+.error-message {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* Form Action Buttons */
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.cancel-btn,
+.submit-btn {
+  padding: 11px 20px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* Cancel */
+
+.cancel-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+}
+
+.cancel-btn:hover {
+  background: #f1f5f9;
+}
+
+/* Submit */
+
+.submit-btn {
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  color: white;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.success-message {
+  background: #dcfce7;
+  color: #166534;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.error-message {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+/* Disabled Submit */
+
+.submit-btn:disabled {
+  background: #93c5fd;
+  border-color: #93c5fd;
+  cursor: not-allowed;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+/* Tablet */
+
+@media (max-width: 768px) {
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+
+  .student-toolbar {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+
+  .student-count {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .add-btn {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .search-box {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .student-card {
+    padding: 18px;
+  }
+
+  .table-header {
+    align-items: flex-start;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 480px) {
+
+  .student-card {
+    padding: 14px;
+  }
+
+  .page-header {
+    gap: 10px;
+  }
+
+  .page-header h1 {
+    font-size: 22px;
+  }
+
+  .student-count {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+
+  .add-btn {
+    padding: 9px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .modal-container {
+    padding: 20px;
+  }
+
+  .modal-header h2 {
+    font-size: 19px;
+  }
+
+  .form-actions {
+    gap: 8px;
+  }
+
+  .form-actions button {
+    flex: 1;
+  }
+}
+
+
+/* ==============================
+   ADDITIONAL STUDENT FORM FIELDS
+============================== */
+
+/* Textarea Styling */
+.form-group textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #172554;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.form-group textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* New Input and Select Styling */
+.form-group input[type="date"],
+.form-group input[type="number"],
+.form-group input[name="scholarship_name"] {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Consistent Field Spacing */
+.form-group textarea,
+.form-group input[type="date"],
+.form-group input[type="number"] {
+  margin-top: 5px;
+}
+
+/* Responsive Textarea */
+@media (max-width: 600px) {
+  .form-group textarea {
+    font-size: 13px;
+  }
+}
+
