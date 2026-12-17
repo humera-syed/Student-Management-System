@@ -62,11 +62,11 @@ For more information on using the Angular CLI, including detailed command refere
 ## Screenshots
 
 ### Dashboard
-![Dashboard](Screenshots/dashboard.png)
+![Dashboard](Screenshots/dashboard.PNG)
 
 ### Student Details
-![Student Details](Screenshots/Student-list.png)
+![Student Details](Screenshots/Student-list.PNG)
 
 ### Settings Section
-![Edit Student](Screenshots/Setting.png)
+![Edit Student](Screenshots/Setting.PNG)
 
